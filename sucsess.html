@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Order Placed</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  background:#020617;
+  color:#fff;
+  font-family:Inter;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+.card{
+  background:#0f172a;
+  padding:2rem;
+  border-radius:20px;
+  text-align:center;
+}
+button{
+  background:#22c55e;
+  border:none;
+  padding:.6rem 1.4rem;
+  border-radius:999px;
+  cursor:pointer;
+  font-weight:600;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>✅ Order Placed Successfully!</h2>
+  <p>Thank you for shopping with ShopEase</p>
+  <button onclick="goBack()">Continue Shopping</button>
+</div>
+
+<script>
+function goBack(){
+  window.location.href="user.html";
+}
+</script>
+
+</body>
+</html>

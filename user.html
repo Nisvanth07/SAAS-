@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ShopEase - Shop</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  background:#020617;
+  color:#fff;
+  font-family:Inter;
+  padding:2rem;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:1.5rem;
+}
+.card{
+  background:#0f172a;
+  padding:1.2rem;
+  border-radius:16px;
+  text-align:center;
+}
+.card h4{margin:.5rem 0}
+button{
+  background:#22c55e;
+  border:none;
+  padding:.6rem 1.2rem;
+  border-radius:999px;
+  cursor:pointer;
+  font-weight:600;
+}
+.cart-box{
+  margin-top:2rem;
+  background:#0f172a;
+  padding:1.2rem;
+  border-radius:16px;
+}
+@media(max-width:900px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:500px){
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<h2>🛒 ShopEase Store</h2>
+
+<div class="grid" id="products"></div>
+
+<div class="cart-box">
+  <h3>🧾 Cart</h3>
+  <ul id="cart"></ul>
+  <strong>Total: $<span id="total">0</span></strong>
+  <br><br>
+  <button onclick="checkout()">Shop Now</button>
+</div>
+
+<script>
+if(!localStorage.getItem("user")){
+  window.location.href="index.html";
+}
+
+const products=[
+ "T-Shirt","Sneakers","Jeans","Hoodie","Cap","Watch","Backpack","Sunglasses",
+ "Shoes","Wallet","Belt","Jacket","Shorts","Socks","Laptop Bag","Perfume",
+ "Headphones","Keyboard","Mouse","Smart Watch","Sandals","Tracksuit"
+].map((n,i)=>({id:i,name:n,price:Math.floor(Math.random()*70)+20}));
+
+let cart=[];
+
+const pDiv=document.getElementById("products");
+const cartEl=document.getElementById("cart");
+const totalEl=document.getElementById("total");
+
+products.forEach(p=>{
+  pDiv.innerHTML+=`
+    <div class="card">
+      <h4>${p.name}</h4>
+      <p>$${p.price}</p>
+      <button onclick="add(${p.id})">Add</button>
+    </div>`;
+});
+
+function add(id){
+  cart.push(products.find(p=>p.id===id));
+  render();
+}
+
+function render(){
+  cartEl.innerHTML="";
+  let total=0;
+  cart.forEach(i=>{
+    total+=i.price;
+    cartEl.innerHTML+=`<li>${i.name} - $${i.price}</li>`;
+  });
+  totalEl.innerText=total;
+}
+
+function checkout(){
+  if(cart.length===0) return alert("Cart is empty");
+  localStorage.setItem("cart", JSON.stringify(cart));
+  localStorage.setItem("total", totalEl.innerText);
+  window.location.href="checkout.html";
+}
+</script>
+
+</body>
+</html>

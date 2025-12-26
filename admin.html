@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ShopEase Admin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{background:#020617;color:#fff;font-family:Inter;padding:2rem}
+table{width:100%;border-collapse:collapse}
+th,td{padding:.7rem;border-bottom:1px solid #1e293b}
+th{color:#94a3b8}
+</style>
+</head>
+
+<body>
+
+<h2>🛠 Admin Dashboard</h2>
+
+<table>
+<thead>
+<tr>
+<th>Name</th><th>Date</th><th>Mobile</th><th>Address</th><th>Total</th>
+</tr>
+</thead>
+<tbody id="customers"></tbody>
+</table>
+
+<script>
+if(!localStorage.getItem("admin")){
+  window.location.href="index.html";
+}
+
+const customers=[
+ {name:"Ravi",date:"2025-01-12",mobile:"9876543210",address:"Chennai",total:320},
+ {name:"Anita",date:"2025-01-12",mobile:"9123456789",address:"Bangalore",total:540},
+ {name:"Rahul",date:"2025-01-12",mobile:"9988776655",address:"Hyderabad",total:410}
+];
+
+const tbody=document.getElementById("customers");
+
+customers.forEach(c=>{
+  tbody.innerHTML+=`
+    <tr>
+      <td>${c.name}</td>
+      <td>${c.date}</td>
+      <td>${c.mobile}</td>
+      <td>${c.address}</td>
+      <td>$${c.total}</td>
+    </tr>`;
+});
+</script>
+
+</body>
+</html>

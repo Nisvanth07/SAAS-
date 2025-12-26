@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ShopEase Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+  background:#020617;
+  font-family:Inter;
+  color:#fff;
+}
+.container{
+  max-width:420px;
+  margin:6rem auto;
+  background:#0f172a;
+  padding:2rem;
+  border-radius:20px;
+}
+.toggle{
+  display:flex;
+  background:#020617;
+  border-radius:999px;
+  padding:.4rem;
+  margin-bottom:1.5rem;
+}
+.toggle div{
+  flex:1;
+  text-align:center;
+  padding:.6rem;
+  cursor:pointer;
+  border-radius:999px;
+}
+.active{
+  background:#22c55e;
+  color:#020617;
+}
+input,button{
+  width:100%;
+  padding:.8rem;
+  margin:.5rem 0;
+  border-radius:10px;
+  border:none;
+}
+button{
+  background:#22c55e;
+  font-weight:600;
+  cursor:pointer;
+}
+.hidden{display:none}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="toggle">
+    <div id="userTab" class="active" onclick="switchRole('user')">User</div>
+    <div id="adminTab" onclick="switchRole('admin')">Admin</div>
+  </div>
+
+  <h3 id="title">User Login</h3>
+
+  <input id="email" placeholder="Email">
+
+  <input id="username" class="hidden" placeholder="Username">
+  <input id="password" class="hidden" type="password" placeholder="Password">
+
+  <button onclick="login()">Login</button>
+</div>
+
+<script>
+let role="user";
+
+function switchRole(r){
+  role=r;
+  userTab.classList.toggle("active",r==="user");
+  adminTab.classList.toggle("active",r==="admin");
+  title.innerText = r==="user" ? "User Login" : "Admin Login";
+  email.classList.toggle("hidden",r==="admin");
+  username.classList.toggle("hidden",r==="user");
+  password.classList.toggle("hidden",r==="user");
+}
+
+function login(){
+  if(role==="user"){
+    if(!email.value) return alert("Enter email");
+    localStorage.setItem("user",email.value);
+    window.location.href="user.html";
+  }else{
+    if(username.value==="admin" && password.value==="admin123"){
+      localStorage.setItem("admin","true");
+      window.location.href="admin.html";
+    }else{
+      alert("Invalid admin credentials");
+    }
+  }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Checkout</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  background:#020617;
+  color:#fff;
+  font-family:Inter;
+  padding:2rem;
+}
+.card{
+  background:#0f172a;
+  padding:1.5rem;
+  border-radius:18px;
+  max-width:500px;
+  margin:auto;
+}
+input,button{
+  width:100%;
+  padding:.7rem;
+  margin:.5rem 0;
+  border-radius:10px;
+  border:none;
+}
+button{
+  background:#22c55e;
+  font-weight:600;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>🧾 Billing</h2>
+
+  <ul id="items"></ul>
+  <strong>Total: $<span id="total"></span></strong>
+
+  <h3>Customer Details</h3>
+  <input id="custName" placeholder="Full Name">
+  <input id="custMobile" placeholder="Mobile Number">
+  <input id="custAddress" placeholder="Address">
+
+  <button onclick="pay()">Pay</button>
+</div>
+
+<script>
+/* ===== LOAD CART ===== */
+const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+const total = localStorage.getItem("total");
+
+if(cart.length === 0){
+  window.location.href = "user.html";
+}
+
+/* ===== DOM ===== */
+const itemsEl = document.getElementById("items");
+const totalEl = document.getElementById("total");
+const nameEl = document.getElementById("custName");
+const mobileEl = document.getElementById("custMobile");
+const addressEl = document.getElementById("custAddress");
+
+totalEl.innerText = total;
+
+cart.forEach(i=>{
+  itemsEl.innerHTML += `<li>${i.name} - $${i.price}</li>`;
+});
+
+/* ===== PAY ===== */
+function pay(){
+  if(
+    !nameEl.value.trim() ||
+    !mobileEl.value.trim() ||
+    !addressEl.value.trim()
+  ){
+    alert("Fill all details");
+    return;
+  }
+
+  const order = {
+    name: nameEl.value,
+    mobile: mobileEl.value,
+    address: addressEl.value,
+    total: total,
+    date: new Date().toISOString().slice(0,10)
+  };
+
+  localStorage.setItem("lastOrder", JSON.stringify(order));
+  localStorage.removeItem("cart");
+  localStorage.removeItem("total");
+
+  window.location.href = "success.html";
+}
+</script>
+
+</body>
+</html>
